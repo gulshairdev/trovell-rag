@@ -130,6 +130,13 @@ _PG_SCHEMA_VERSION_EXPR = (
 )
 
 
+def _validate_replacement(chunks: List[ChunkRecord]) -> None:
+    """Check the entire batch before deleting any previous version."""
+    for chunk in chunks:
+        if not chunk.embedding:
+            raise ValueError(f"chunk {chunk.chunk_id} has an empty embedding")
+
+
 # Protocols
 
 
@@ -493,6 +500,7 @@ class QdrantAdapter:
         which a re-ingest fixes. Absence is recoverable; duplication
         is not.
         """
+        _validate_replacement(chunks)
         self.delete_stale_chunks(doc_id, current_run_id)
         self.upsert(chunks, batch_size=batch_size)
 
@@ -782,6 +790,7 @@ class PgVectorAdapter:
         either the old version or the new one — never a mix, and never
         two copies.
         """
+        _validate_replacement(chunks)
         with self.pool.connection() as conn:
             _register_vector_fn()(conn)
             with conn.transaction():

@@ -376,6 +376,49 @@ def _make_v0_record(chunk_id: Optional[str] = None, text: str = "t", dim: int = 
     )
 
 
+@pytest.mark.parametrize("backend", ["sqlite", "qdrant"])
+def test_empty_embedding_preserves_previous_document(backend, tmp_path):
+    from trovell.local_store import SqliteAdapter
+
+    if backend == "sqlite":
+        store = SqliteAdapter(path=str(tmp_path / "store.db"))
+    else:
+        store = _make_inmem_qdrant_adapter()
+    try:
+        store.ensure_collection("documents", dim=4)
+        old = _make_v1_record()
+        store.replace_chunks("d", [old], "r1")
+        valid = _make_v1_record().model_copy(update={"ingest_run_id": "r2"})
+        empty = _make_v1_record(dim=0).model_copy(update={"ingest_run_id": "r2"})
+        with pytest.raises(ValueError, match="empty embedding"):
+            store.replace_chunks("d", [valid, empty], "r2", batch_size=1)
+        assert [row["chunk_id"] for row in store.list_chunks()] == [old.chunk_id]
+    finally:
+        store.close()
+
+
+def test_sqlite_upsert_rejects_empty_embedding(tmp_path):
+    from trovell.local_store import SqliteAdapter
+
+    store = SqliteAdapter(path=str(tmp_path / "store.db"))
+    try:
+        store.ensure_collection("documents", dim=4)
+        with pytest.raises(ValueError, match="empty embedding"):
+            store.upsert([_make_v1_record(), _make_v1_record(dim=0)])
+        assert store.count_chunks() == 0
+    finally:
+        store.close()
+
+
+def test_pgvector_rejects_empty_embedding_before_writing():
+    from tests.test_adapters_realtime import _make_pg_adapter
+
+    store, pool, _, _ = _make_pg_adapter()
+    with pytest.raises(ValueError, match="empty embedding"):
+        store.replace_chunks("d", [_make_v1_record(), _make_v1_record(dim=0)], "r1")
+    pool.connection.assert_not_called()
+
+
 class TestQdrantV1InMemoryRoundtrip:
     def test_collection_schema_version_detects_v1_after_upsert(self):
         adapter = _make_inmem_qdrant_adapter()

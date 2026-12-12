@@ -402,7 +402,7 @@ class SqliteAdapter:
         for chunk in chunks:
             vector = list(getattr(chunk, "embedding", None) or [])
             if not vector:
-                continue
+                raise ValueError(f"chunk {chunk.chunk_id} has an empty embedding")
             self._check_dim(len(vector))
             rows.append(self._row(chunk, vector, struct))
         if not rows:
@@ -492,7 +492,7 @@ class SqliteAdapter:
         for chunk in chunks:
             vector = list(getattr(chunk, "embedding", None) or [])
             if not vector:
-                continue
+                raise ValueError(f"chunk {chunk.chunk_id} has an empty embedding")
             self._check_dim(len(vector))
             rows.append(self._row(chunk, vector, struct))
 

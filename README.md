@@ -266,6 +266,10 @@ scans every stored vector, so its cost grows with the corpus: about
 twenty thousand chunks, move to Qdrant or pgvector; `trovell doctor` says
 so when the corpus gets there.
 
+All three stores reject a replacement batch if any chunk has an empty or
+missing embedding. The previous document stays searchable. Passing an
+empty list of chunks still removes the previous version.
+
 The embedding provider is configured the same way whatever the store: any
 server that speaks the OpenAI `/v1/embeddings` API (Ollama, OpenAI,
 vLLM, LM Studio, TEI, Together), or the in-process ONNX embedder from
