@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="terminal" baseProfile="full" viewBox="0 0 1024 784" width="1024" version="1.1">
+    <defs>
+        <termtosvg:template_settings xmlns:termtosvg="https://github.com/nbedos/termtosvg">
+            <termtosvg:screen_geometry columns="128" rows="46"/>
+            <termtosvg:animation type="css"/>
+        </termtosvg:template_settings>
+        <style type="text/css" id="generated-style"><![CDATA[#screen {
+                font-family: 'DejaVu Sans Mono', monospace;
+                font-style: normal;
+                font-size: 14px;
+            }
+
+        text {
+            dominant-baseline: text-before-edge;
+            white-space: pre;
+        }
+    ]]></style>
+        <style type="text/css" id="user-style">
+            /* The colors defined below are the default 16 colors used for rendering text of the terminal. Adjust
+               them as needed.
+               PowerShell colors based on https://en.wikipedia.org/wiki/ANSI_escape_code#Colors */
+            .foreground {fill: #cccccc;}
+            .background {fill: #0c0c0c;}
+            .color0 {fill: #0c0c0c;}
+            .color1 {fill: #c50f1f;}
+            .color2 {fill: #13a10e;}
+            .color3 {fill: #c19c00;}
+            .color4 {fill: #0037da;}
+            .color5 {fill: #881798;}
+            .color6 {fill: #3a96dd;}
+            .color7 {fill: #cccccc;}
+            .color8 {fill: #767676;}
+            .color9 {fill: #e74856;}
+            .color10 {fill: #16c60c;}
+            .color11 {fill: #f9f1a5;}
+            .color12 {fill: #3b78ff;}
+            .color13 {fill: #b4009e;}
+            .color14 {fill: #61d6d6;}
+            .color15 {fill: #f2f2f2;}
+        </style>
+    </defs>
+    <svg id="screen" width="1024" height="782" viewBox="0 0 1024 782" preserveAspectRatio="xMidYMin slice">
+    <rect class="background" height="100%" width="100%" x="0" y="0"/><defs><g id="g1"><text x="0" textLength="168" class="foreground">+ scripts/ci_local.sh</text></g><g id="g2"><text x="0" textLength="152" class="foreground">+ tee /tmp/ci81.log</text></g><g id="g3"><text x="0" textLength="1024" class="foreground">+ grep --line-buffered -E '^(&#9654; |All checks|Found [0-9]+ errors|[0-9]+ passed|Successfully built|Checking dist|PASSED|  PASS |All</text></g><g id="g4"><text x="0" textLength="608" class="foreground"> required|One or more| [A-Z].*(PASS|FAIL|SKIP)|ERROR|FAILED|.*smoke checks)'</text></g><g id="g5"><text x="0" textLength="288" class="foreground">&#9654; Install the project's dependencies</text></g><g id="g6"><text x="0" textLength="48" class="foreground">&#9654; Lint</text></g><g id="g7"><text x="0" textLength="144" class="foreground">All checks passed!</text></g><g id="g8"><text x="0" textLength="176" class="foreground">&#9654; Typecheck (advisory)</text></g><g id="g9"><text x="0" textLength="416" class="foreground">Found 33 errors in 6 files (checked 29 source files)</text></g><g id="g10"><text x="0" textLength="160" class="foreground">&#9654; Test (Python 3.12)</text></g><g id="g11"><text x="0" textLength="360" class="foreground">543 passed, 35 skipped, 10 warnings in 40.72s</text></g><g id="g12"><text x="0" textLength="168" class="foreground">&#9654; Build distributions</text></g><g id="g13"><text x="0" textLength="656" class="foreground">Successfully built trovell_rag-0.1.0.tar.gz and trovell_rag-0.1.0-py3-none-any.whl</text></g><g id="g14"><text x="0" textLength="280" class="foreground">&#9654; Build distributions (twine check)</text></g><g id="g15"><text x="0" textLength="448" class="foreground">Checking dist/trovell_rag-0.1.0-py3-none-any.whl: PASSED</text></g><g id="g16"><text x="0" textLength="368" class="foreground">Checking dist/trovell_rag-0.1.0.tar.gz: PASSED</text></g><g id="g17"><text x="0" textLength="224" class="foreground">&#9654; Install the built artifact</text></g><g id="g18"><text x="0" textLength="320" class="foreground">  PASS  package imports  &#8212; version 0.1.0</text></g><g id="g19"><text x="0" textLength="312" class="foreground">  PASS  console script  &#8212; trovell 0.1.0</text></g><g id="g20"><text x="0" textLength="408" class="foreground">  PASS  public submodules  &#8212; sqlite / bge-large / 8</text></g><g id="g21"><text x="0" textLength="336" class="foreground">  PASS  parser  &#8212; 2 elements from markdown</text></g><g id="g22"><text x="0" textLength="424" class="foreground">  PASS  chunker  &#8212; 1 chunks, strategy=structure_aware</text></g><g id="g23"><text x="0" textLength="432" class="foreground">  PASS  pdf parser  &#8212; skipped &#8212; no fixture PDF on disk</text></g><g id="g24"><text x="0" textLength="256" class="foreground">  PASS  http routes  &#8212; 14 routes</text></g><g id="g25"><text x="0" textLength="456" class="foreground">  PASS  config precedence  &#8212; environment &gt; .env &gt; default</text></g><g id="g26"><text x="0" textLength="344" class="foreground">  PASS  job queue  &#8212; enqueue + atomic claim</text></g><g id="g27"><text x="0" textLength="1024" class="foreground">  PASS  ocr provider  &#8212; skipped &#8212; rapidocr-onnxruntime is required for OCR_PROVIDER=rapidocr. Install with: pip install trovell-</text></g><g id="g28"><text x="0" textLength="64" class="foreground">rag[ocr]</text></g><g id="g29"><text x="0" textLength="544" class="foreground">&#9654; Build the container image &#8212; skipped (pass --with-docker to run it)</text></g><g id="g30"><text x="0" textLength="304" class="foreground"> Lint                             PASS</text></g><g id="g31"><text x="0" textLength="592" class="foreground"> Typecheck (advisory)             ADVISORY-FAIL (does not block the merge)</text></g><g id="g32"><text x="0" textLength="304" class="foreground"> Test (Python 3.12)               PASS</text></g><g id="g33"><text x="0" textLength="304" class="foreground"> Build distributions              PASS</text></g><g id="g34"><text x="0" textLength="312" class="foreground"> Build distributions (twine check) PASS</text></g><g id="g35"><text x="0" textLength="304" class="foreground"> Install the built artifact       PASS</text></g><g id="g36"><text x="0" textLength="304" class="foreground"> Build the container image        SKIP</text></g><g id="g37"><text x="0" textLength="216" class="foreground">All required checks passed.</text></g><g id="g38"><text x="0" textLength="8" class="background"> </text></g></defs><g><use xlink:href="#g1" y="0"/><use xlink:href="#g2" y="17"/><use xlink:href="#g3" y="34"/><use xlink:href="#g4" y="51"/><use xlink:href="#g5" y="68"/><use xlink:href="#g6" y="85"/><use xlink:href="#g7" y="102"/><use xlink:href="#g8" y="119"/><use xlink:href="#g9" y="136"/><use xlink:href="#g10" y="153"/><use xlink:href="#g11" y="170"/><use xlink:href="#g12" y="187"/><use xlink:href="#g13" y="204"/><use xlink:href="#g14" y="221"/><use xlink:href="#g15" y="238"/><use xlink:href="#g16" y="255"/><use xlink:href="#g17" y="272"/><use xlink:href="#g18" y="289"/><use xlink:href="#g19" y="306"/><use xlink:href="#g20" y="323"/><use xlink:href="#g21" y="340"/><use xlink:href="#g22" y="357"/><use xlink:href="#g23" y="374"/><use xlink:href="#g24" y="391"/><use xlink:href="#g25" y="408"/><use xlink:href="#g26" y="425"/><use xlink:href="#g27" y="442"/><use xlink:href="#g28" y="459"/><use xlink:href="#g29" y="476"/><use xlink:href="#g30" y="493"/><use xlink:href="#g31" y="510"/><use xlink:href="#g32" y="527"/><use xlink:href="#g33" y="544"/><use xlink:href="#g34" y="561"/><use xlink:href="#g35" y="578"/><use xlink:href="#g36" y="595"/><use xlink:href="#g37" y="612"/><use xlink:href="#g30" y="629"/><use xlink:href="#g31" y="646"/><use xlink:href="#g32" y="663"/><use xlink:href="#g33" y="680"/><use xlink:href="#g34" y="697"/><use xlink:href="#g35" y="714"/><use xlink:href="#g36" y="731"/><rect x="0" y="748" width="8" height="17" class="foreground"/><use xlink:href="#g38" y="748"/></g></svg>
+</svg>
